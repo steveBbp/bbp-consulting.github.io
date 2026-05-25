@@ -1,2 +1,2 @@
 # bbp-consulting.github.io
-Site web BBP Consultin
+Site web BBP Consulting
