@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBP Consulting – Ingénierie Agronomique Madagascar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vert-foret: #1B4332;
+  --vert-jade: #2D6A4F;
+  --vert-clair: #40916C;
+  --or: #D4A017;
+  --or-clair: #F0C84A;
+  --blanc: #F8F5EE;
+  --texte: #1A1A1A;
+  --texte-doux: #4A4A3A;
+  --gris: #E8E4DC;
+  --blanc-pur: #FFFFFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--blanc);
+  color: var(--texte);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(27, 67, 50, 0.97);
+  backdrop-filter: blur(8px);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.3);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--or);
+  letter-spacing: 2px;
+}
+
+.nav-logo span {
+  font-size: 0.75rem;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  color: rgba(248,245,238,0.7);
+  letter-spacing: 1px;
+  display: block;
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(248,245,238,0.85);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--or); }
+
+.nav-cta {
+  background: var(--or);
+  color: var(--vert-foret) !important;
+  padding: 0.4rem 1.2rem;
+  border-radius: 2px;
+  font-weight: 600 !important;
+}
+
+.hamburger { display: none; cursor: pointer; }
+.hamburger div { width: 22px; height: 2px; background: var(--or); margin: 5px 0; transition: 0.3s; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 2rem 4rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 80% 20%, rgba(64,145,108,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 80% at 5% 90%, rgba(45,106,79,0.4) 0%, transparent 50%),
+    linear-gradient(150deg, #0d2b1e 0%, #1B4332 40%, #163d2c 75%, #1a3020 100%);
+}
+
+/* Blob lumineux supplémentaires */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 300px 400px at 85% 75%, rgba(212,160,23,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 250px 250px at 15% 25%, rgba(64,145,108,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Motif lamba géométrique */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(212,160,23,0.06) 0, rgba(212,160,23,0.06) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(-45deg, rgba(212,160,23,0.06) 0, rgba(212,160,23,0.06) 1px, transparent 1px, transparent 20px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(212,160,23,0.15);
+  border: 1px solid rgba(212,160,23,0.4);
+  color: var(--or-clair);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 0.4rem 1.2rem;
+  border-radius: 1px;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  color: var(--blanc);
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+  letter-spacing: -1px;
+}
+
+.hero h1 .accent { color: var(--or); }
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: rgba(248,245,238,0.75);
+  margin-bottom: 2rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--or);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 0.8rem;
+  color: rgba(248,245,238,0.65);
+  letter-spacing: 1px;
+  margin-top: 0.2rem;
+}
+
+.hero-divider {
+  width: 1px;
+  height: 50px;
+  background: rgba(212,160,23,0.3);
+  align-self: center;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--or);
+  color: var(--vert-foret);
+  padding: 0.85rem 2rem;
+  border-radius: 2px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, transform 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover { background: var(--or-clair); transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--blanc);
+  padding: 0.85rem 2rem;
+  border-radius: 2px;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(248,245,238,0.4);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.btn-outline:hover { border-color: var(--or); color: var(--or); transform: translateY(-2px); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(248,245,238,0.4);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  animation: bounce 2s infinite;
+}
+
+.scroll-line { width: 1px; height: 40px; background: rgba(212,160,23,0.4); }
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* SECTIONS GÉNÉRALES */
+section { padding: 5rem 2rem; }
+
+.section-inner { max-width: 1100px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--vert-jade);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  color: var(--vert-foret);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.section-line {
+  width: 60px;
+  height: 3px;
+  background: var(--or);
+  margin-bottom: 2rem;
+}
+
+/* QUI SOMMES-NOUS */
+#about { background: var(--blanc-pur); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--texte-doux);
+  margin-bottom: 1rem;
+}
+
+.about-legal {
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: var(--gris);
+  border-left: 3px solid var(--or);
+  font-size: 0.82rem;
+  color: #6a6a5a;
+  line-height: 1.7;
+}
+
+.about-counters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.counter-card {
+  background: var(--vert-foret);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.counter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 60px; height: 60px;
+  background: rgba(212,160,23,0.1);
+  border-radius: 0 0 0 60px;
+}
+
+.counter-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--or);
+  line-height: 1;
+}
+
+.counter-label {
+  font-size: 0.85rem;
+  color: rgba(248,245,238,0.7);
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+.counter-card.wide { grid-column: span 2; background: var(--vert-jade); }
+
+/* EXPERTISES */
+#expertises { background: var(--blanc); }
+
+.expertises-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.expertise-card {
+  background: var(--blanc-pur);
+  border: 1px solid var(--gris);
+  padding: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.expertise-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--or);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.expertise-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(27,67,50,0.12);
+  border-color: rgba(45,106,79,0.3);
+}
+
+.expertise-card:hover::before { transform: scaleX(1); }
+
+.expertise-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.expertise-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--vert-foret);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.expertise-list {
+  list-style: none;
+  padding: 0;
+}
+
+.expertise-list li {
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+  padding: 0.3rem 0;
+  padding-left: 1rem;
+  position: relative;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--gris);
+}
+
+.expertise-list li:last-child { border-bottom: none; }
+
+.expertise-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--or);
+  font-size: 0.75rem;
+}
+
+/* DOMAINES */
+#domaines { background: var(--vert-foret); }
+
+#domaines .section-label { color: var(--or-clair); }
+#domaines .section-title { color: var(--blanc); }
+#domaines .section-line { background: var(--or); }
+
+.domaines-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.domaine-badge {
+  background: rgba(248,245,238,0.08);
+  border: 1px solid rgba(212,160,23,0.2);
+  color: rgba(248,245,238,0.85);
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  transition: background 0.2s, border-color 0.2s;
+  cursor: default;
+}
+
+.domaine-badge:hover {
+  background: rgba(212,160,23,0.12);
+  border-color: rgba(212,160,23,0.5);
+}
+
+.approche-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--or);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.approche-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.approche-card {
+  background: rgba(248,245,238,0.05);
+  border-top: 2px solid var(--or);
+  padding: 1.5rem 1rem;
+}
+
+.approche-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+
+.approche-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--blanc);
+  margin-bottom: 0.5rem;
+}
+
+.approche-card p {
+  font-size: 0.82rem;
+  color: rgba(248,245,238,0.6);
+  line-height: 1.6;
+}
+
+/* ÉQUIPE */
+#equipe { background: var(--blanc-pur); }
+
+.equipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.equipe-card {
+  border: 1px solid var(--gris);
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  transition: box-shadow 0.3s;
+}
+
+.equipe-card:hover { box-shadow: 0 8px 30px rgba(27,67,50,0.08); }
+
+.equipe-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--vert-foret);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.equipe-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  color: var(--vert-foret);
+  margin-bottom: 0.25rem;
+}
+
+.equipe-experts {
+  font-size: 0.8rem;
+  color: var(--or);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  background: var(--gris);
+  color: var(--vert-jade);
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1px;
+  font-weight: 600;
+}
+
+/* CONTACT */
+#contact { background: var(--blanc); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  margin-top: 2rem;
+}
+
+.contact-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--vert-foret);
+  margin-bottom: 1rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+.contact-item-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.contact-map {
+  margin-top: 1.5rem;
+  background: var(--gris);
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+  border: 1px solid var(--gris);
+  position: relative;
+  overflow: hidden;
+}
+
+.map-placeholder {
+  text-align: center;
+  z-index: 2;
+}
+
+.map-placeholder::before {
+  content: '📍';
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.form-group label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--vert-jade);
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border: 1px solid var(--gris);
+  padding: 0.75rem 1rem;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.9rem;
+  color: var(--texte);
+  background: var(--blanc-pur);
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 0;
+  appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--vert-jade);
+}
+
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+.form-submit {
+  background: var(--vert-foret);
+  color: var(--blanc);
+  border: none;
+  padding: 1rem 2rem;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  align-self: flex-start;
+}
+
+.form-submit:hover { background: var(--vert-jade); transform: translateY(-2px); }
+
+.success-msg {
+  display: none;
+  background: rgba(45,106,79,0.1);
+  border: 1px solid var(--vert-jade);
+  color: var(--vert-foret);
+  padding: 1rem 1.5rem;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+/* FOOTER */
+footer {
+  background: #111;
+  color: rgba(248,245,238,0.5);
+  padding: 2.5rem 2rem;
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--or);
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.footer-section h5 {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(248,245,238,0.7);
+  margin-bottom: 0.75rem;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(248,245,238,0.08);
+  text-align: center;
+}
+
+/* ANIMATIONS */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: var(--vert-foret);
+    padding: 1.5rem 2rem;
+    gap: 1.2rem;
+  }
+  .hamburger { display: block; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .expertises-grid { grid-template-columns: 1fr; }
+  .domaines-grid { grid-template-columns: repeat(2, 1fr); }
+  .approche-grid { grid-template-columns: repeat(2, 1fr); }
+  .equipe-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-divider { display: none; }
+  .about-counters { grid-template-columns: 1fr 1fr; }
+  .counter-card.wide { grid-column: span 2; }
+}
+
+@media (max-width: 480px) {
+  .domaines-grid { grid-template-columns: 1fr; }
+  .approche-grid { grid-template-columns: 1fr; }
+  .about-counters { grid-template-columns: 1fr; }
+  .counter-card.wide { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    BBP
+    <span>Consulting</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#expertises">Expertises</a></li>
+    <li><a href="#domaines">Domaines</a></li>
+    <li><a href="#equipe">Équipe</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Madagascar · Afrique</div>
+    <h1>BBP<br><span class="accent">Consulting</span></h1>
+    <p class="hero-tagline">L'ingénierie agronomique au service du développement durable à Madagascar</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">7</div>
+        <div class="hero-stat-label">Ingénieurs Agronomes</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24</div>
+        <div class="hero-stat-label">Régions couvertes</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Pôles d'expertise</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#expertises" class="btn-primary">Découvrir nos prestations</a>
+      <a href="#contact" class="btn-outline">Nous contacter</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    DÉFILER
+  </div>
+</section>
+
+<!-- QUI SOMMES-NOUS -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">À propos</p>
+        <h2 class="section-title">Un cabinet multidisciplinaire au cœur de Madagascar</h2>
+        <div class="section-line"></div>
+        <p>BBP – Building Businesses and Projects Consulting est un cabinet d'études et de conseil constitué de sept ingénieurs agronomes aux compétences complémentaires, officiellement immatriculé sous forme de SARL.</p>
+        <p>Mobile sur l'ensemble des 24 régions du pays, BBP accompagne les acteurs publics, privés et les organisations internationales dans la conception, la mise en œuvre et l'évaluation de projets agricoles, agro-industriels et environnementaux.</p>
+        <div class="about-legal">
+          <strong>SARL</strong> · RCS Antananarivo 2026 B 00483 · NIF : 4 019 644 230<br>
+          STAT : 72101 11 2026 0 10496 · Capital : 700 000 MGA<br>
+          Immatriculée le 10/04/2026 · Siège : Lot IPP 38 Ambanilalana, Andranonahoatra, Antananarivo
+        </div>
+      </div>
+      <div class="about-counters">
+        <div class="counter-card reveal reveal-delay-1">
+          <div class="counter-num" data-target="7">0</div>
+          <div class="counter-label">Ingénieurs<br>Agronomes Spécialisés</div>
+        </div>
+        <div class="counter-card reveal reveal-delay-2">
+          <div class="counter-num" data-target="24">0</div>
+          <div class="counter-label">Régions de Madagascar<br>couvertes</div>
+        </div>
+        <div class="counter-card wide reveal reveal-delay-3">
+          <div class="counter-num" data-target="4">0</div>
+          <div class="counter-label">Pôles d'Expertise Complémentaires</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISES -->
+<section id="expertises">
+  <div class="section-inner">
+    <p class="section-label reveal">Nos prestations</p>
+    <h2 class="section-title reveal">4 Pôles d'Expertise</h2>
+    <div class="section-line reveal"></div>
+    <div class="expertises-grid">
+
+      <div class="expertise-card reveal reveal-delay-1">
+        <div class="expertise-icon">📊</div>
+        <h3>Études de Développement &amp; Pilotage de Projets</h3>
+        <ul class="expertise-list">
+          <li>Analyses de chaînes de valeur : diagnostic, cartographie, opportunités</li>
+          <li>Études de faisabilité technico-économique</li>
+          <li>Études socio-économiques des populations rurales</li>
+          <li>Systèmes de Suivi &amp; Évaluation (S&amp;E) pour bailleurs de fonds</li>
+          <li>Diagnostic territorial : ressources, acteurs, dynamiques locales</li>
+        </ul>
+      </div>
+
+      <div class="expertise-card reveal reveal-delay-2">
+        <div class="expertise-icon">✅</div>
+        <h3>Qualité &amp; Sécurité Sanitaire en IAA</h3>
+        <ul class="expertise-list">
+          <li>Démarche HACCP : analyse des dangers et points critiques</li>
+          <li>FSSC 22000 : certification sécurité sanitaire des aliments</li>
+          <li>ISO 9001 : management de la qualité</li>
+          <li>ISO 45001 : santé et sécurité au travail</li>
+          <li>ISO 14001 : management environnemental</li>
+          <li>Systèmes QHSE &amp; SMQ opérationnels</li>
+        </ul>
+      </div>
+
+      <div class="expertise-card reveal reveal-delay-3">
+        <div class="expertise-icon">⚗️</div>
+        <h3>Ingénierie Industrielle, R&amp;D &amp; Économie Verte</h3>
+        <ul class="expertise-list">
+          <li>Unités de production : huiles essentielles, principes actifs végétaux</li>
+          <li>Production d'éthanol et miellerie clé en main</li>
+          <li>Économie circulaire : recyclage, charbon écologique, biogaz</li>
+          <li>R&amp;D &amp; Innovation de procédés locaux malgaches</li>
+          <li>Biocarburant et valorisation des ressources</li>
+        </ul>
+      </div>
+
+      <div class="expertise-card reveal reveal-delay-4">
+        <div class="expertise-icon">🎓</div>
+        <h3>Formation &amp; Renforcement de Capacités</h3>
+        <ul class="expertise-list">
+          <li>Transformation agro-alimentaire : séchage, jus, confitures</li>
+          <li>Fumage de fruits, légumes et produits carnés</li>
+          <li>Cosmétologie naturelle à base de ressources locales</li>
+          <li>Ateliers certifiants déployés dans les 24 régions</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINES -->
+<section id="domaines">
+  <div class="section-inner">
+    <p class="section-label reveal">Champs d'action</p>
+    <h2 class="section-title reveal">Domaines d'Intervention</h2>
+    <div class="section-line reveal"></div>
+    <div class="domaines-grid">
+      <div class="domaine-badge reveal">Filières &amp; Marchés Agricoles</div>
+      <div class="domaine-badge reveal reveal-delay-1">Agriculture &amp; Alimentation Durables</div>
+      <div class="domaine-badge reveal reveal-delay-2">Développement Rural &amp; Sécurité Alimentaire</div>
+      <div class="domaine-badge reveal reveal-delay-3">Gestion &amp; Ingénierie de Projets</div>
+      <div class="domaine-badge reveal">Qualité, QHSE &amp; Certifications IAA</div>
+      <div class="domaine-badge reveal reveal-delay-1">Économie Circulaire &amp; Bioénergies</div>
+      <div class="domaine-badge reveal reveal-delay-2">Recherche, Développement &amp; Innovation</div>
+      <div class="domaine-badge reveal reveal-delay-3">Formation &amp; Renforcement de Capacités</div>
+    </div>
+
+    <h3 class="approche-title reveal">Notre Approche Transversale</h3>
+    <div class="approche-grid">
+      <div class="approche-card reveal">
+        <div class="approche-icon">♀</div>
+        <h4>Genre &amp; Inclusion</h4>
+        <p>Intégration systématique du rôle des femmes et des jeunes dans les chaînes de valeur, avec analyse des inégalités et mesures correctives.</p>
+      </div>
+      <div class="approche-card reveal reveal-delay-1">
+        <div class="approche-icon">🌍</div>
+        <h4>Climat &amp; Résilience</h4>
+        <p>Adaptation, gestion durable des ressources naturelles et réduction des impacts environnementaux intégrées à chaque mission.</p>
+      </div>
+      <div class="approche-card reveal reveal-delay-2">
+        <div class="approche-icon">🔬</div>
+        <h4>Innovation &amp; R&amp;D</h4>
+        <p>Valorisation des ressources locales malgaches, amélioration des procédés et diffusion de solutions techniques adaptées.</p>
+      </div>
+      <div class="approche-card reveal reveal-delay-3">
+        <div class="approche-icon">🤝</div>
+        <h4>Partenariat &amp; Impact</h4>
+        <p>Collaboration étroite avec acteurs publics, privés et bailleurs internationaux pour un impact mesurable et durable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+<section id="equipe">
+  <div class="section-inner">
+    <p class="section-label reveal">Notre équipe</p>
+    <h2 class="section-title reveal">7 Ingénieurs Agronomes</h2>
+    <div class="section-line reveal"></div>
+    <div class="equipe-grid">
+
+      <div class="equipe-card reveal">
+        <div class="equipe-icon">📊</div>
+        <div>
+          <h3>Études de Développement &amp; Pilotage</h3>
+          <div class="equipe-experts">2 Ingénieurs Agronomes</div>
+          <div class="tags">
+            <span class="tag">Économie rurale</span>
+            <span class="tag">Montage de projets</span>
+            <span class="tag">Suivi-évaluation</span>
+            <span class="tag">Chaînes de valeur</span>
+            <span class="tag">Socio-économie</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="equipe-card reveal reveal-delay-1">
+        <div class="equipe-icon">✅</div>
+        <div>
+          <h3>Qualité &amp; Sécurité Sanitaire</h3>
+          <div class="equipe-experts">2 Ingénieurs Agronomes</div>
+          <div class="tags">
+            <span class="tag">SMQ</span>
+            <span class="tag">HACCP</span>
+            <span class="tag">FSSC 22000</span>
+            <span class="tag">ISO 9001</span>
+            <span class="tag">QHSE</span>
+            <span class="tag">Gestion des risques</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="equipe-card reveal reveal-delay-2">
+        <div class="equipe-icon">⚗️</div>
+        <div>
+          <h3>Ingénierie Industrielle &amp; R&amp;D</h3>
+          <div class="equipe-experts">2 Ingénieurs Agronomes</div>
+          <div class="tags">
+            <span class="tag">Huiles essentielles</span>
+            <span class="tag">Éthanol</span>
+            <span class="tag">Bioénergies</span>
+            <span class="tag">Innovation procédés</span>
+            <span class="tag">Ressources locales</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="equipe-card reveal reveal-delay-3">
+        <div class="equipe-icon">🎓</div>
+        <div>
+          <h3>Technologie Agro-alimentaire &amp; Formation</h3>
+          <div class="equipe-experts">1 Ingénieur Agronome</div>
+          <div class="tags">
+            <span class="tag">Conservation</span>
+            <span class="tag">Transformation</span>
+            <span class="tag">Séchage</span>
+            <span class="tag">Cosmétique naturelle</span>
+            <span class="tag">Ateliers certifiants</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label reveal">Travaillons ensemble</p>
+    <h2 class="section-title reveal">Nous Contacter</h2>
+    <div class="section-line reveal"></div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h3>BBP Consulting</h3>
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>Lot IPP 38, Ambanilalana, Andranonahoatra<br>Antananarivo 10207, Madagascar</div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">✉️</span>
+          <div><a href="mailto:consultingbbp@gmail.com" style="color: var(--vert-jade); text-decoration: none;">consultingbbp@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">🌍</span>
+          <div>Zone d'intervention : 24 régions de Madagascar</div>
+        </div>
+        <div class="contact-map">
+          <div class="map-placeholder">
+            Antananarivo, Madagascar<br>
+            <small style="color:#aaa;">Siège social BBP Consulting</small>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nom complet</label>
+              <input type="text" placeholder="Votre nom" id="fNom">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="votre@email.com" id="fEmail">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Objet</label>
+            <select id="fObjet">
+              <option value="">Sélectionner un objet…</option>
+              <option>Études de développement &amp; pilotage</option>
+              <option>Qualité &amp; certifications IAA</option>
+              <option>Ingénierie industrielle &amp; R&D</option>
+              <option>Formation &amp; renforcement de capacités</option>
+              <option>Partenariat &amp; collaboration</option>
+              <option>Autre demande</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Décrivez votre projet ou votre demande…" id="fMessage"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Envoyer le message →</button>
+          <div class="success-msg" id="successMsg">
+            ✓ Votre message a été envoyé. Nous reviendrons vers vous dans les plus brefs délais.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">BBP</div>
+      <p>Building Businesses and Projects Consulting</p>
+      <p style="margin-top: 0.5rem;">L'ingénierie agronomique au service du développement durable à Madagascar.</p>
+    </div>
+    <div class="footer-section">
+      <h5>Informations légales</h5>
+      <p>Forme juridique : SARL<br>
+      RCS Antananarivo 2026 B 00483<br>
+      NIF : 4 019 644 230<br>
+      STAT : 72101 11 2026 0 10496<br>
+      Capital : 700 000 MGA<br>
+      Immatriculée le 10 avril 2026</p>
+    </div>
+    <div class="footer-section">
+      <h5>Direction</h5>
+      <p>Gérant : RALAIHARIVONISON Tsikimananjara Abraham<br><br>
+      Co-Gérants :<br>
+      RATSIMBAZAFY Onimiantsa El Nader<br>
+      JONARISOA Cristelle Jessica</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 BBP – Building Businesses and Projects Consulting · Tous droits réservés · <a href="mailto:consultingbbp@gmail.com" style="color: var(--or); text-decoration: none;">consultingbbp@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Compteurs animés
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = target / 30;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.round(current);
+      }, 50);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+// Formulaire
+function submitForm() {
+  const nom = document.getElementById('fNom').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const msg = document.getElementById('fMessage').value.trim();
+  if (!nom || !email || !msg) { alert('Merci de remplir tous les champs obligatoires.'); return; }
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('fNom').value = '';
+  document.getElementById('fEmail').value = '';
+  document.getElementById('fObjet').value = '';
+  document.getElementById('fMessage').value = '';
+}
+
+// Nav smooth
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
